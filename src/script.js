@@ -27,17 +27,16 @@ gsap.utils.toArray(".timeline-item").forEach(item => {
   });
 }); 
 
-
 const heartsContainer = document.querySelector(".hearts");
 
-const heartCount = 80;
+const heartCount = 180;
 
 for (let i = 0; i < heartCount; i++) {
   const heart = document.createElement("img");
   heart.src = "img/heart.png";
   heart.classList.add("heart");
 
-  heart.style.top = Math.random() * 100 + "%";
+  heart.style.top = Math.random() * 95 + "%";
   heart.style.left = Math.random() * 100 + "%";
 
   const size = 20 + Math.random() * 40;
@@ -47,9 +46,25 @@ for (let i = 0; i < heartCount; i++) {
   heartsContainer.appendChild(heart);
 }
 
+document.querySelectorAll(".hearts-cloud").forEach(cloud => {
+  const count = 150;
+  for (let i = 0; i < count; i++) {
+    const heart = document.createElement("img");
+    heart.src = "img/heart.png";
+    heart.classList.add("heart-static");
+
+    heart.style.top = Math.random() * 100 + "%";
+    heart.style.left = Math.random() * 95 + "%";
+
+    const size = 15 + Math.random() * 25;
+    heart.style.width = size + "px";
+
+    cloud.appendChild(heart);
+  }
+});
 
 gsap.utils.toArray(".heart").forEach((heart, i) => {
-  let speed = gsap.utils.random(5000, 20000);
+  let speed = gsap.utils.random(2500, 10000);
 
   gsap.to(heart, {
     y: -speed,
@@ -66,11 +81,24 @@ gsap.fromTo(".i-love-u",
     { y: 0, scale: 1 }, {
     y: -150,
     duration: 1,
-    scale: 1.1,
+    scale: 1.5,
     scrollTrigger: {
         trigger: "body",
         start: "top top",
         end: "bottom bottom",
         scrub: true
     }
-})
+});
+
+const iVeryLoveYouText = document.getElementById('loveYouText');
+const addVeryBtn = document.getElementById('veryBtn');
+let clickCount = 0;
+
+addVeryBtn.addEventListener('click', ()=> {
+  iVeryLoveYouText.textContent = iVeryLoveYouText.textContent.replace('сильно', 'очень сильно');
+  clickCount++;
+  console.log(clickCount);
+  if (clickCount === 420) {
+    iVeryLoveYouText.textContent = 'Я очень люблю тебя 10000000000000000000000000x😼❤️';
+  }
+});
