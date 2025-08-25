@@ -27,8 +27,29 @@ gsap.utils.toArray(".timeline-item").forEach(item => {
   });
 }); 
 
+
+const heartsContainer = document.querySelector(".hearts");
+
+const heartCount = 80;
+
+for (let i = 0; i < heartCount; i++) {
+  const heart = document.createElement("img");
+  heart.src = "img/heart.png";
+  heart.classList.add("heart");
+
+  heart.style.top = Math.random() * 100 + "%";
+  heart.style.left = Math.random() * 100 + "%";
+
+  const size = 20 + Math.random() * 40;
+  heart.style.width = size + "px";
+  heart.style.opacity = 0.5 + Math.random() * 0.5;
+
+  heartsContainer.appendChild(heart);
+}
+
+
 gsap.utils.toArray(".heart").forEach((heart, i) => {
-  let speed = gsap.utils.random(50, 700);
+  let speed = gsap.utils.random(5000, 20000);
 
   gsap.to(heart, {
     y: -speed,
